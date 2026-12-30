@@ -11,7 +11,7 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col relative overflow-x-hidden selection:bg-indigo-500/30 selection:text-white">
+    <div className="min-h-screen flex flex-col relative overflow-x-hidden selection:bg-zinc-800 selection:text-white bg-black text-zinc-100">
       {/* Sticky Navigation Header */}
       <Navbar />
 

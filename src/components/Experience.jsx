@@ -4,26 +4,27 @@ import { motion } from 'framer-motion';
 const experiences = [
   {
     role: 'DevOps Intern',
-    company: 'CaratLane — A Tanishq Partnership',
-    period: 'Jan 2025 – Apr 2026',
+    company: 'CaratLane (A Tanishq Partnership)',
+    location: 'Chennai, India',
+    period: 'Jan 2026 – Apr 2026',
     bullets: [
-      'Designed and deployed a proof-of-concept for AWS Client VPN, enabling secure remote access to internal infrastructure and reducing dependency on on-premise VPN solutions.',
-      'Developed a User Access Review (UAR) tool to automate and streamline periodic access audits across internal systems.',
-      'Automated Freshservice ticket workflows using scripting and integration pipelines.',
-      'Gained production-level exposure to CI/CD pipelines, containerisation (Docker), and infrastructure management.'
+      'Built and tested an AWS Client VPN proof of concept with mutual (certificate-based) authentication for secure access to internal resources.',
+      'Added features to the User Access Review (UAR) tool (revoked-access notifications, super-admin role support); the tool helped cut operational costs by about 20%.',
+      'Automated Freshservice ticket workflows, processing 250 tickets in under 3h 40m.'
     ],
-    highlights: ['AWS VPN', 'UAR Automation', 'CI/CD & Docker']
+    highlights: ['AWS Client VPN', 'UAR Tool (~20% Cost Cut)', 'Freshservice Automation', 'CI/CD & Docker']
   },
   {
     role: 'AI/ML Intern',
-    company: 'ONGC',
+    company: 'ONGC (Oil and Natural Gas Corporation)',
+    location: 'Chennai, India',
     period: 'Dec 2024 – Jan 2025',
     bullets: [
-      'Built a RAG-based PDF summarising chatbot and intelligent query bot for internal document retrieval.',
-      'Integrated LLM for contextual summarisation — improved document processing speed by 60% and query response accuracy by 95%.',
-      'Engineered a Streamlit UI with error handling, text cleaning, and FAISS-based semantic search.'
+      'Built a RAG chatbot that summarises long technical reports (with headings and page references) and answers questions about them.',
+      'Evaluated on 150 questions with known answers: ~80% answer accuracy; chunk-size tuning cut summarisation time by ~70%.',
+      'Engineered a Streamlit UI with text cleaning, error handling, and FAISS-based semantic retrieval.'
     ],
-    highlights: ['RAG System', 'Contextual Summarization', 'FAISS']
+    highlights: ['RAG Pipeline', '~80% Eval Accuracy', '~70% Faster Summary', 'FAISS']
   }
 ];
 
@@ -55,8 +56,11 @@ export default function Experience() {
                   {/* Period & Company */}
                   <div className="sm:col-span-4">
                     <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">{exp.period}</p>
-                    <h3 className="text-2xl font-bold text-white uppercase leading-none">{exp.company}</h3>
+                    <h3 className="text-2xl font-bold text-white uppercase leading-tight">{exp.company}</h3>
                     <p className="text-sm font-medium text-zinc-400 mt-2">{exp.role}</p>
+                    {exp.location && (
+                      <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mt-1">{exp.location}</p>
+                    )}
                   </div>
                   
                   {/* Details */}

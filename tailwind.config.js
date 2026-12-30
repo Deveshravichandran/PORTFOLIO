@@ -9,15 +9,15 @@ export default {
     extend: {
       colors: {
         darkBg: {
-          DEFAULT: '#0B0F19',
-          card: '#161D30',
-          cardBorder: '#232D45',
-          glow: '#1F2942',
+          DEFAULT: '#000000',
+          card: '#09090B',
+          cardBorder: '#27272A',
+          glow: '#18181B',
         },
         brand: {
-          emerald: '#10B981',
-          indigo: '#6366F1',
-          slate: '#475569',
+          emerald: '#ffffff',
+          indigo: '#e4e4e7',
+          slate: '#a1a1aa',
         }
       },
       fontFamily: {

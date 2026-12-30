@@ -3,29 +3,77 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const skillCategories = [
   {
-    id: 'ml',
-    name: 'AI / ML & Tooling',
-    skills: ['LangChain', 'LangGraph', 'FAISS', 'Ollama', 'LoRA fine-tuning', 'Agentic / ReAct systems', 'Pydantic v2', 'Deep Learning', 'Computer Vision', 'NLP', 'Explainable AI (XAI)', 'Transformers'],
+    id: 'ai-llm',
+    name: 'AI / LLM',
+    skills: [
+      'Generative AI',
+      'LLMs',
+      'RAG',
+      'AI Agents & Tool Calling',
+      'Multi-Agent Systems',
+      'Prompt Engineering',
+      'Embeddings & Vector Search',
+      'NLP',
+      'LoRA Fine-Tuning',
+    ],
   },
   {
-    id: 'frameworks',
-    name: 'Frameworks',
-    skills: ['React.js', 'Streamlit', 'Express.js', 'Flask', 'TensorFlow', 'Keras'],
+    id: 'ml-cv',
+    name: 'ML & Vision',
+    skills: [
+      'Machine Learning',
+      'Deep Learning',
+      'Computer Vision',
+      'Explainable AI (Grad-CAM)',
+      'Transformers',
+      'PyTorch',
+      'TensorFlow',
+      'Keras',
+    ],
   },
   {
-    id: 'languages',
-    name: 'Languages',
-    skills: ['Python', 'SQL', 'JavaScript', 'C', 'C++', 'Java', 'HTML', 'CSS'],
+    id: 'tools',
+    name: 'Frameworks & Tools',
+    skills: [
+      'LangChain',
+      'LangGraph',
+      'FastAPI',
+      'FAISS',
+      'Ollama',
+      'Chainlit',
+      'Streamlit',
+      'pytest',
+      'Pydantic v2',
+      'Pandas',
+      'React.js',
+      'Flask',
+    ],
   },
   {
-    id: 'devops',
+    id: 'languages-data',
+    name: 'Languages & Data',
+    skills: [
+      'Python',
+      'SQL',
+      'JavaScript',
+      'PostgreSQL',
+      'SQLite',
+      'Elasticsearch',
+      'MySQL',
+      'NoSQL',
+    ],
+  },
+  {
+    id: 'cloud',
     name: 'Cloud & DevOps',
-    skills: ['AWS', 'Oracle Cloud', 'Docker', 'CI/CD pipelines', 'Infrastructure Management'],
-  },
-  {
-    id: 'databases',
-    name: 'Databases',
-    skills: ['MySQL', 'PostgreSQL', 'Elasticsearch', 'NoSQL'],
+    skills: [
+      'AWS',
+      'Oracle Cloud',
+      'Docker',
+      'Git',
+      'CI/CD',
+      'API Gateway',
+    ],
   },
 ];
 
@@ -49,7 +97,7 @@ const certifications = [
 ];
 
 export default function Skills() {
-  const [activeTab, setActiveTab] = useState('ml');
+  const [activeTab, setActiveTab] = useState('ai-llm');
 
   return (
     <section id="skills" className="py-24 bg-black border-b border-white/10">

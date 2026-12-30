@@ -62,19 +62,24 @@ export default function Contact() {
                 <div>
                   <h3 className="text-xl font-bold text-white uppercase mb-2">Get In Touch</h3>
                   <p className="text-sm text-zinc-400 max-w-sm">
-                    Let's discuss full-time roles, collaborative projects, or general AI/ML architectures.
+                    Open to AI Engineer, Generative AI, AI Automation / Forward Deployed Engineer, AI Solutions Engineer, and junior ML Engineer roles in the UAE.
                   </p>
                 </div>
 
                 <div className="space-y-4">
+                  <div className="border border-white/20 p-4">
+                    <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mb-1">Location & Availability</p>
+                    <p className="text-sm font-bold text-white uppercase">Dubai, UAE · Available Immediately</p>
+                  </div>
+
                   <a href="mailto:deveshravichandran@gmail.com" className="block border border-white/20 p-4 hover:border-white transition-colors group">
                     <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mb-1 group-hover:text-white transition-colors">Email</p>
                     <p className="text-sm font-bold text-white uppercase break-all">deveshravichandran@gmail.com</p>
                   </a>
                   
-                  <a href="tel:+917200074322" className="block border border-white/20 p-4 hover:border-white transition-colors group">
-                    <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mb-1 group-hover:text-white transition-colors">Phone</p>
-                    <p className="text-sm font-bold text-white uppercase">+91 72000 74322</p>
+                  <a href="tel:+971552589459" className="block border border-white/20 p-4 hover:border-white transition-colors group">
+                    <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mb-1 group-hover:text-white transition-colors">Phone (UAE)</p>
+                    <p className="text-sm font-bold text-white uppercase">+971 55 258 9459</p>
                   </a>
 
                   <div className="grid grid-cols-2 gap-4">

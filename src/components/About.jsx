@@ -25,8 +25,8 @@ export default function About() {
               viewport={{ once: true }}
               className="text-lg sm:text-2xl text-zinc-400 leading-tight font-outfit max-w-3xl"
             >
-              I am a B.Tech Computer Science Engineering graduate specializing in Artificial Intelligence and Machine Learning from <span className="text-white">SRM Institute of Science and Technology</span>. 
-              My objective is to bridge the gap between heavy ML/LLM scripting and production infrastructure.
+              I am a B.Tech Computer Science & Engineering (AI & ML) graduate from <span className="text-white">SRM Institute of Science and Technology</span>, now based in <span className="text-white">Dubai, UAE</span>. 
+              I build LLM agents, RAG pipelines, and AI automation systems — and evaluate them rigorously before calling them done.
             </motion.div>
 
             {/* Stark Stats / Roles Grid */}
@@ -34,19 +34,38 @@ export default function About() {
               <div>
                 <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">Education</h3>
                 <p className="text-xl font-bold text-white uppercase">SRM IST</p>
-                <p className="text-sm text-zinc-400 mt-1">B.Tech CSE (AI & ML)<br/>CGPA: 7.2</p>
+                <p className="text-sm text-zinc-400 mt-1">B.Tech CSE (AI & ML)<br/>2022 – 2026</p>
               </div>
 
               <div>
                 <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">Experience</h3>
-                <p className="text-xl font-bold text-white uppercase">CaratLane</p>
-                <p className="text-sm text-zinc-400 mt-1">DevOps Intern<br/>2025 – 2026</p>
+                <p className="text-xl font-bold text-white uppercase">CaratLane & ONGC</p>
+                <p className="text-sm text-zinc-400 mt-1">DevOps & AI/ML Intern<br/>AWS · RAG · Automation</p>
               </div>
 
               <div>
-                <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">Research</h3>
-                <p className="text-xl font-bold text-white uppercase">Published Author</p>
-                <p className="text-sm text-zinc-400 mt-1">BERT & Explainable AI<br/>Computer Vision</p>
+                <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">Open To (UAE)</h3>
+                <p className="text-xl font-bold text-white uppercase">Available Now</p>
+                <p className="text-sm text-zinc-400 mt-1">AI / GenAI / Automation<br/>& Junior ML Engineer Roles</p>
+              </div>
+            </div>
+
+            {/* Highlights Strip */}
+            <div className="border-t border-white/10 pt-8">
+              <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">Highlights</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="border border-white/10 p-5">
+                  <p className="text-sm font-bold text-white uppercase mb-1">National Hackathon Podium</p>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    3rd place in a national-level hackathon; represented SRM at 2+ national-level hackathons.
+                  </p>
+                </div>
+                <div className="border border-white/10 p-5">
+                  <p className="text-sm font-bold text-white uppercase mb-1">Bootstrapped Clothing Brand Founder</p>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    Sold 35+ T-shirts in 3 months via Instagram with zero paid marketing, at ~45% profit margin.
+                  </p>
+                </div>
               </div>
             </div>
 

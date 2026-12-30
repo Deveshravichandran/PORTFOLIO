@@ -13,14 +13,14 @@ export default function Footer() {
               Devesh Ravichandran
             </h2>
             <p className="text-xs text-zinc-500 font-bold uppercase tracking-widest mt-2">
-              AI/ML Engineer & Applied AI Builder
+              AI Engineer · Generative AI · AI Automation · Dubai, UAE
             </p>
           </div>
 
           <div className="text-xs font-bold text-zinc-600 uppercase tracking-widest text-center md:text-right">
             &copy; {currentYear} ALL RIGHTS RESERVED.
             <br />
-            <span className="text-[9px]">ENGINEERED IN PURE CSS & REACT</span>
+            <span className="text-[9px]">BUILT WITH REACT & TAILWIND CSS</span>
           </div>
 
         </div>

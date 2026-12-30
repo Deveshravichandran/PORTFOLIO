@@ -23,12 +23,12 @@ function RiskSimulator() {
     setResult(null);
     
     const steps = [
-      "Initializing Risk Agent...",
-      "[1] FAISS: Querying credit risk historical indexes...",
-      "[2] WebSearch: Scraping live market indicators...",
-      `[3] ToolUse: Deterministic evaluation of DTI=${dti}% and Score=${creditScore}...`,
-      "Synthesizing chain-of-thought...",
-      "Generating final structured JSON..."
+      "Initializing Risk Monitoring Agent (Llama 3 8B)...",
+      "[1] FAISS: Retrieving borrower credit memo...",
+      "[2] DuckDuckGo: Fetching 3 latest borrower news results...",
+      `[3] ToolUse: Deterministic check on DTI=${dti}% and Score=${creditScore}...`,
+      "[4] Eval Script: Validating structured JSON schema...",
+      "Generating final risk rating..."
     ];
 
     let currentStep = 0;
@@ -39,22 +39,26 @@ function RiskSimulator() {
       } else {
         clearInterval(interval);
         
-        let tier = 'Medium';
+        let rating = 'YELLOW';
         let riskScore = 0.52;
+        let reason = 'Moderate leverage; monitor upcoming news catalysts.';
         
         if (creditScore >= 740 && dti <= 30) {
-          tier = 'Low';
+          rating = 'GREEN';
           riskScore = 0.12;
+          reason = 'Strong credit profile with low debt-to-income ratio.';
         } else if (creditScore < 620 || dti > 45) {
-          tier = 'High';
+          rating = 'RED';
           riskScore = 0.89;
+          reason = 'Elevated default indicators from score/DTI thresholds.';
         }
 
         setResult({
-          tier,
+          rating,
           riskScore,
-          decision: tier === 'High' ? 'REJECTED' : 'APPROVED',
-          approvedAmount: tier === 'High' ? 0 : loanAmount
+          decision: rating === 'RED' ? 'ESCALATE / HOLD' : 'APPROVED',
+          reason,
+          approvedAmount: rating === 'RED' ? 0 : loanAmount
         });
         setIsSimulating(false);
       }
@@ -138,9 +142,10 @@ function RiskSimulator() {
           <div className="mt-4 border-t border-white/20 pt-4">
             <div className="text-zinc-500 mb-1">{"{"}</div>
             <div className="pl-4">
-              <span className="text-zinc-400">"risk_tier"</span>: <span className="text-white font-bold">"{result.tier}"</span>,<br/>
+              <span className="text-zinc-400">"risk_rating"</span>: <span className="text-white font-bold">"{result.rating}"</span>,<br/>
               <span className="text-zinc-400">"risk_score"</span>: <span className="text-white">{result.riskScore}</span>,<br/>
               <span className="text-zinc-400">"decision"</span>: <span className="text-white font-bold">"{result.decision}"</span>,<br/>
+              <span className="text-zinc-400">"reason"</span>: <span className="text-zinc-300">"{result.reason}"</span>,<br/>
               <span className="text-zinc-400">"approved_amount"</span>: <span className="text-white">${result.approvedAmount.toLocaleString()}</span>
             </div>
             <div className="text-zinc-500 mt-1">{"}"}</div>
@@ -193,19 +198,10 @@ function PdfChatSimulator() {
     setTimeout(() => {
       setIsThinking(false);
 
-      if (userMsg.toLowerCase().includes('kanye')) {
-        setMessages(prev => [
-          ...prev,
-          { role: 'system', text: 'EASTER EGG DETECTED.' },
-          { role: 'assistant', text: "TOP 3 ALBUMS: \n1. My Beautiful Dark Twisted Fantasy\n2. Yeezus\n3. The College Dropout" }
-        ]);
-        return;
-      }
-
       setMessages(prev => [
         ...prev,
-        { role: 'system', text: 'FAISS TOP-K=3 RETRIEVED.' },
-        { role: 'assistant', text: 'This is a simulated local response from Gemma2 running entirely offline.' }
+        { role: 'system', text: 'FAISS TOP-K=3 CHUNKS RETRIEVED (WITH PAGE REFS).' },
+        { role: 'assistant', text: 'Simulated local RAG response from Ollama with headings and page citations — zero external API calls.' }
       ]);
     }, 1500);
   };
@@ -278,28 +274,109 @@ function PdfChatSimulator() {
     </div>
   );
 }
+// --- Landed UAE Architecture Panel ---
+function LandedUaeOverview() {
+  const layers = [
+    {
+      step: '01',
+      title: 'LangGraph Orchestrator',
+      detail: 'Plans relocation queries, gathers preferences, and decides which deterministic tools to invoke.'
+    },
+    {
+      step: '02',
+      title: 'Deterministic Budget Engine',
+      detail: 'Unit-tested Python engine (pytest) computes rent bounds, monthly spend, and exact savings runway — never delegated to the LLM.'
+    },
+    {
+      step: '03',
+      title: 'UAE Data & Tool Layer',
+      detail: 'FastAPI + SQLite backend returning curated neighbourhood guidance, rental listing links, and map references.'
+    },
+    {
+      step: '04',
+      title: 'Conversational Delivery',
+      detail: 'Chainlit interface powered by Gemini to explain verified numbers clearly, packaged in Docker.'
+    }
+  ];
+
+  return (
+    <div className="border border-white/20 bg-black p-6 flex flex-col justify-between h-full font-mono">
+      <div className="flex items-center justify-between border-b border-white/20 pb-4 mb-6">
+        <h4 className="text-sm font-bold text-white uppercase tracking-widest">
+          System Architecture
+        </h4>
+        <div className="px-2 py-0.5 text-[10px] font-bold border border-white text-white">
+          IN PROGRESS · DEC 2026
+        </div>
+      </div>
+
+      <div className="space-y-4 flex-1">
+        {layers.map((layer) => (
+          <div key={layer.step} className="border border-white/10 p-4">
+            <div className="flex items-center gap-3 mb-1.5">
+              <span className="text-[10px] font-bold text-zinc-500">{layer.step}</span>
+              <span className="text-xs font-bold text-white uppercase tracking-wider">{layer.title}</span>
+            </div>
+            <p className="text-[11px] text-zinc-400 leading-relaxed">{layer.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 pt-4 border-t border-white/20 flex items-center justify-between text-[10px] uppercase tracking-widest text-zinc-500">
+        <span>Rule: Zero LLM Arithmetic</span>
+        <span className="text-white font-bold">pytest Verified</span>
+      </div>
+    </div>
+  );
+}
 // ------------------------------------
 
 const projectsList = [
   {
+    id: 'landed-uae',
+    title: 'Landed UAE: AI Relocation & Budget Planner',
+    badge: 'In Progress · Dec 2026',
+    isFlagship: true,
+    simulator: LandedUaeOverview,
+    description: 'AI agent built for people relocating to the UAE that recommends where to live, what they can realistically spend, and how long their savings will last — complete with listing and map links.',
+    corePrinciple: 'The LLM never does the maths. A deterministic, unit-tested budget engine computes every number; the agent only plans, calls tools, and explains.',
+    tags: ['Python', 'LangGraph', 'FastAPI', 'Chainlit', 'Gemini', 'SQLite', 'pytest', 'Docker'],
+    github: null,
+  },
+  {
     id: 'loan-risk-agent',
-    title: 'Loan Portfolio Risk Agent',
+    title: 'Loan Portfolio Risk Monitoring Agent',
+    badge: 'Flagship',
     isFlagship: true,
     simulator: RiskSimulator,
-    description: 'Agentic RAG system for credit risk analysis. Combines FAISS-based retrieval over loan documents, live web search for real-time market signals, and Llama 3 with chain-of-thought reasoning to produce structured JSON risk assessments.',
-    corePrinciple: 'All arithmetic runs through deterministic tools, not the LLM, to avoid hallucinated numbers in a financial context.',
-    tags: ['Python', 'LangChain', 'FAISS', 'Ollama / Llama3', 'Agentic Tool Use', 'Evals'],
+    description: 'Tool-calling agent that combines each borrower\'s credit memo (retrieved from FAISS) with the 3 latest DuckDuckGo news results to rate risk GREEN / YELLOW / RED with a written justification.',
+    corePrinciple: 'Structured JSON output is checked by an automated evaluation script; replaced Gemma 2B with Llama 3 8B after testing showed too many hallucinations.',
+    tags: ['Python', 'LangChain', 'FAISS', 'Llama 3 8B (Ollama)', 'DuckDuckGo Search', 'Streamlit'],
     github: 'https://github.com/Deveshravichandran/LOAN-PORTFOLIO-RISK-AGENT',
   },
   {
     id: 'pdf-chatbot',
     title: 'PDF Document Q&A Chatbot',
+    badge: 'Flagship',
     isFlagship: true,
     simulator: PdfChatSimulator,
-    description: 'Document Q&A chatbot using LangChain\'s RecursiveCharacterTextSplitter for token-optimized document chunking, FAISS for dense vector retrieval, and Google Gemma2 via Ollama for entirely local inference.',
+    description: 'Document Q&A chatbot using LangChain\'s RecursiveCharacterTextSplitter for token-optimized document chunking, FAISS for dense vector retrieval, and local Ollama inference.',
     corePrinciple: '100% of document embedding and LLM inference executes locally, guaranteeing zero data leakage for sensitive enterprise PDFs.',
-    tags: ['Python', 'Streamlit', 'Ollama / Gemma2', 'LangChain', 'FAISS'],
+    tags: ['Python', 'Streamlit', 'Ollama', 'LangChain', 'FAISS'],
     github: 'https://github.com/Deveshravichandran/PDF-CHATBOT',
+  },
+  {
+    id: 'enterprise-assistant',
+    title: 'AI Enterprise Assistant (Internal Workflows)',
+    description: 'Two internal assistants for employees — a Policy Bot answering company-policy questions and an Employee Assistant — featuring automated PDF-to-text and image summarisation behind an API gateway.',
+    bullets: [
+      'Built a dual-assistant workflow separating policy Q&A from employee productivity tasks.',
+      'Automated PDF-to-text extraction and image summarisation pipelines using local Ollama models.',
+      'Backed knowledge retrieval with Elasticsearch and structured data persistence in PostgreSQL.',
+      'Exposed services securely through a centralised API Gateway.'
+    ],
+    tags: ['Python', 'Ollama', 'PostgreSQL', 'Elasticsearch', 'API Gateway'],
+    github: null,
   },
   {
     id: 'loan-stress-monitor',
@@ -312,19 +389,6 @@ const projectsList = [
       'Outputs structured data validated by Pydantic v2 schemas into a Streamlit dashboard.'
     ],
     tags: ['Python', 'LoRA Fine-tuning', 'ReAct Agents', 'Pydantic v2', 'Streamlit'],
-    github: null,
-  },
-  {
-    id: 'enterprise-assistant',
-    title: 'Intelligent Enterprise Assistant',
-    description: 'Dual-chatbot system (Policy Bot + Employee Assistant) with PDF/image summarization via Gemini 2B, Elasticsearch-backed retrieval, and a secure microservice pipeline via API Gateway.',
-    bullets: [
-      'Constructed a dual-bot framework.',
-      'Integrated Gemini 2B for multi-modal image analysis and document summarization.',
-      'Backed retrieval with Elasticsearch to enable high-throughput full-text search.',
-      'Secured communication pipelines utilizing an Express.js API Gateway.'
-    ],
-    tags: ['React.js', 'Express.js', 'Ollama', 'Gemini 2B', 'Elasticsearch'],
     github: null,
   },
   {
@@ -367,7 +431,7 @@ export default function Projects() {
                     {/* Details */}
                     <div className="flex flex-col justify-center space-y-6">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 border border-zinc-700 px-2 py-1">Flagship</span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 border border-zinc-700 px-2 py-1">{project.badge || 'Flagship'}</span>
                       </div>
                       <h3 className="text-3xl sm:text-4xl font-bold text-white uppercase leading-none">{project.title}</h3>
                       <p className="text-base text-zinc-400">{project.description}</p>

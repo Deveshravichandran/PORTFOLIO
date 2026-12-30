@@ -19,9 +19,10 @@ export default function Hero() {
             <br />
             <span className="text-zinc-500">Ravichandran</span>
           </h1>
-          <div className="inline-block mt-4 border border-zinc-800 px-3 py-1.5 bg-black">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
-              Audio // Currently Spinning: <span className="text-white">"No Church in the Wild" — Kanye West & JAY-Z</span>
+          <div className="inline-flex items-center gap-2.5 mt-4 border border-zinc-800 px-3 py-1.5 bg-black">
+            <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+            <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+              Dubai, UAE <span className="text-zinc-600">//</span> <span className="text-white">Available Immediately</span>
             </p>
           </div>
         </motion.div>
@@ -45,7 +46,7 @@ export default function Hero() {
           >
             <h2 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">Role</h2>
             <p className="text-xl sm:text-2xl font-medium text-white font-outfit">
-              AI/ML Engineer &<br />Applied AI Builder
+              AI Engineer &<br />Generative AI · AI Automation
             </p>
           </motion.div>
 
@@ -57,10 +58,10 @@ export default function Hero() {
             className="md:col-span-2 flex flex-col md:flex-row md:items-end justify-between gap-8"
           >
             <p className="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed">
-              Building deterministic AI systems for real-world domains. Bridging the gap between robust machine learning models and production DevOps infrastructure.
+              Building LLM agents, RAG pipelines, and AI automation that solve real business problems — and testing them before calling them done.
             </p>
             
-            {/* Minimalist CTAs */}
+            {/* Minimalist CTA */}
             <div className="flex flex-col gap-4">
               <a
                 href="/Devesh_Ravichandran_Resume.pdf"
@@ -68,16 +69,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center space-x-2 border-b border-white pb-1 text-white hover:text-zinc-400 hover:border-zinc-400 transition-colors duration-300 whitespace-nowrap w-fit"
               >
-                <span className="text-sm sm:text-base font-bold uppercase tracking-wider">Resume (Global)</span>
-                <ArrowUpRight className="h-5 w-5 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </a>
-              <a
-                href="/Devesh_Ravichandran_Resume_UAE.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center space-x-2 border-b border-white pb-1 text-white hover:text-zinc-400 hover:border-zinc-400 transition-colors duration-300 whitespace-nowrap w-fit"
-              >
-                <span className="text-sm sm:text-base font-bold uppercase tracking-wider">Resume (UAE)</span>
+                <span className="text-sm sm:text-base font-bold uppercase tracking-wider">View Resume</span>
                 <ArrowUpRight className="h-5 w-5 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </a>
             </div>
